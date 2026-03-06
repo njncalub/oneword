@@ -115,8 +115,8 @@ deno task build
 | `Space` | Play/Pause              |
 | `←`     | Skip back 1 word        |
 | `→`     | Skip forward 1 word     |
-| `↑`     | Increase speed (+1 WPM) |
-| `↓`     | Decrease speed (-1 WPM) |
+| `↑`     | Increase speed (snaps to ×25) |
+| `↓`     | Decrease speed (snaps to ×25) |
 | `Esc`   | Exit fullscreen mode    |
 
 ## Navigation Buttons
@@ -139,7 +139,6 @@ All settings are saved in the URL for easy sharing:
 | `speed`       | Words per minute        | `?speed=500`       |
 | `guide`       | Show ORP guide line     | `?guide=true`      |
 | `pauses`      | Pause on punctuation    | `?pauses=true`     |
-| `cursor`      | Show placeholder cursor | `?cursor=false`    |
 
 Example URL to read Genesis 1-3 at 500 WPM:
 

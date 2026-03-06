@@ -514,11 +514,11 @@ export function ReaderIsland() {
           break;
         case "ArrowUp":
           e.preventDefault();
-          setWpm((w) => Math.min(1000, w + 1));
+          setWpm((w) => Math.min(1000, Math.ceil((w + 1) / 25) * 25));
           break;
         case "ArrowDown":
           e.preventDefault();
-          setWpm((w) => Math.max(0, w - 1));
+          setWpm((w) => Math.max(0, Math.floor((w - 1) / 25) * 25));
           break;
         case "Escape":
           e.preventDefault();

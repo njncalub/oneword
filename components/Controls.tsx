@@ -240,7 +240,7 @@ export function Controls({
       <div class="keyboard-hint">
         <span>space · play/pause</span>
         <span>← → · 1 word</span>
-        <span>↑ ↓ · speed ±1</span>
+        <span>↑ ↓ · speed (×25)</span>
       </div>
 
       {/* Settings toggle */}
