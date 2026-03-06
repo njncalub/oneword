@@ -290,7 +290,7 @@ export default define.page(function App(props) {
           /* Word grid for ORP alignment */
           .word-grid {
             display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            grid-template-columns: 2fr auto 3fr;
             align-items: center;
             justify-items: center;
             width: 100%;
