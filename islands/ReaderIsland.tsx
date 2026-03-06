@@ -18,7 +18,6 @@ import {
   tokenizeVerses,
   getPauseMultiplierWithSentinel,
   isVerseSentinel,
-  VERSE_SENTINEL,
 } from "@/lib/orp.ts";
 
 const DEFAULT_TRANSLATION = "BSB";
@@ -31,10 +30,10 @@ const DEFAULT_WPM = 500;
  * Get URL query parameters as an object (client-side only)
  */
 function getUrlParams(): Record<string, string> {
-  if (typeof window === "undefined") {
+  if (typeof globalThis === "undefined") {
     return {};
   }
-  const params = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams(globalThis.location.search);
   const result: Record<string, string> = {};
   for (const [key, value] of params.entries()) {
     result[key] = value;
@@ -46,10 +45,10 @@ function getUrlParams(): Record<string, string> {
  * Update URL query parameters without page reload (client-side only)
  */
 function updateUrlParams(params: Record<string, string | number | null>) {
-  if (typeof window === "undefined") {
+  if (typeof globalThis === "undefined") {
     return;
   }
-  const url = new URL(window.location.href);
+  const url = new URL(globalThis.location.href);
 
   // Update or remove each parameter
   for (const [key, value] of Object.entries(params)) {
@@ -61,7 +60,7 @@ function updateUrlParams(params: Record<string, string | number | null>) {
   }
 
   // Update URL without reloading
-  window.history.replaceState({}, "", url.toString());
+  globalThis.history.replaceState({}, "", url.toString());
 }
 
 export function ReaderIsland() {
@@ -90,7 +89,6 @@ export function ReaderIsland() {
   const [showOrpGuide, setShowOrpGuide] = useState(false);
   const [pauseOnBreaks, setPauseOnBreaks] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [showPlaceholderCursor, setShowPlaceholderCursor] = useState(false);
 
   // Refs for timeout management
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -122,9 +120,6 @@ export function ReaderIsland() {
     if (urlParams.pauses !== undefined) {
       setPauseOnBreaks(urlParams.pauses === "true" || urlParams.pauses === "1");
     }
-    if (urlParams.cursor !== undefined) {
-      setShowPlaceholderCursor(urlParams.cursor === "true" || urlParams.cursor === "1");
-    }
 
     setIsInitialized(true);
   }, []);
@@ -142,9 +137,8 @@ export function ReaderIsland() {
       speed: wpm,
       guide: showOrpGuide ? "true" : "false",
       pauses: pauseOnBreaks ? "true" : "false",
-      cursor: showPlaceholderCursor ? "true" : "false",
     });
-  }, [selectedTranslation, selectedBook, startChapter, endChapter, wpm, showOrpGuide, pauseOnBreaks, showPlaceholderCursor, isInitialized]);
+  }, [selectedTranslation, selectedBook, startChapter, endChapter, wpm, showOrpGuide, pauseOnBreaks, isInitialized]);
 
   /**
    * Fetch translations on mount
@@ -535,8 +529,8 @@ export function ReaderIsland() {
       }
     }
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    globalThis.addEventListener("keydown", handleKeyDown);
+    return () => globalThis.removeEventListener("keydown", handleKeyDown);
   }, [words.length, isFullscreen]);
 
   /**
@@ -555,6 +549,7 @@ export function ReaderIsland() {
         <div class="error-banner">
           <span>{error}</span>
           <button
+            type="button"
             class="error-dismiss"
             onClick={() => setError(null)}
             aria-label="Dismiss error"
@@ -589,7 +584,6 @@ export function ReaderIsland() {
           isEmpty={isEmpty}
           maxWordLength={maxWordLength}
           showOrpGuide={showOrpGuide}
-          showPlaceholderCursor={showPlaceholderCursor}
           isFullscreen={isFullscreen}
           onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
           onPlayPause={handlePlayPause}
@@ -616,8 +610,6 @@ export function ReaderIsland() {
           onToggleOrpGuide={() => setShowOrpGuide(!showOrpGuide)}
           pauseOnBreaks={pauseOnBreaks}
           onTogglePauseOnBreaks={() => setPauseOnBreaks(!pauseOnBreaks)}
-          showPlaceholderCursor={showPlaceholderCursor}
-          onTogglePlaceholderCursor={() => setShowPlaceholderCursor(!showPlaceholderCursor)}
           disabled={isLoading || words.length === 0}
         />
       )}

@@ -18,8 +18,6 @@ interface ControlsProps {
   onToggleOrpGuide: () => void;
   pauseOnBreaks: boolean;
   onTogglePauseOnBreaks: () => void;
-  showPlaceholderCursor: boolean;
-  onTogglePlaceholderCursor: () => void;
   disabled?: boolean;
 }
 
@@ -42,8 +40,6 @@ export function Controls({
   onToggleOrpGuide,
   pauseOnBreaks,
   onTogglePauseOnBreaks,
-  showPlaceholderCursor,
-  onTogglePlaceholderCursor,
   disabled = false,
 }: ControlsProps) {
   const progressPercent = totalWords > 0
@@ -90,6 +86,7 @@ export function Controls({
       <div class="controls-row">
         {/* Seek back 10 words button */}
         <button
+          type="button"
           class="control-btn control-btn-small"
           onClick={onSeekBack10}
           disabled={disabled || currentIndex <= 0}
@@ -113,6 +110,7 @@ export function Controls({
 
         {/* Previous word button */}
         <button
+          type="button"
           class="control-btn control-btn-small"
           onClick={onPreviousWord}
           disabled={disabled || currentIndex <= 0}
@@ -135,6 +133,7 @@ export function Controls({
 
         {/* Play/Pause button */}
         <button
+          type="button"
           class={`control-btn control-btn-main ${isPlaying ? "playing" : ""}`}
           onClick={onPlayPause}
           disabled={disabled || totalWords === 0}
@@ -168,6 +167,7 @@ export function Controls({
 
         {/* Next word button */}
         <button
+          type="button"
           class="control-btn control-btn-small"
           onClick={onNextWord}
           disabled={disabled || currentIndex >= totalWords - 1}
@@ -190,6 +190,7 @@ export function Controls({
 
         {/* Seek forward 10 words button */}
         <button
+          type="button"
           class="control-btn control-btn-small"
           onClick={onSeekForward10}
           disabled={disabled || currentIndex >= totalWords - 1}
@@ -261,15 +262,6 @@ export function Controls({
             class="checkbox-input"
           />
           <span class="checkbox-text">Pause on punctuation</span>
-        </label>
-        <label class="checkbox-label">
-          <input
-            type="checkbox"
-            checked={showPlaceholderCursor}
-            onChange={onTogglePlaceholderCursor}
-            class="checkbox-input"
-          />
-          <span class="checkbox-text">Show placeholder cursor</span>
         </label>
       </div>
     </div>

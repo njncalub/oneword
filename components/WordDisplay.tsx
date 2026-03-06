@@ -13,7 +13,6 @@ interface WordDisplayProps {
   isEmpty?: boolean;
   maxWordLength: number;
   showOrpGuide?: boolean;
-  showPlaceholderCursor?: boolean;
   isFullscreen?: boolean;
   onToggleFullscreen?: () => void;
   onPlayPause?: () => void;
@@ -53,7 +52,6 @@ export function WordDisplay({
   isEmpty = false,
   maxWordLength,
   showOrpGuide = true,
-  showPlaceholderCursor = false,
   isFullscreen = false,
   onToggleFullscreen,
   onPlayPause,
@@ -62,61 +60,6 @@ export function WordDisplay({
 }: WordDisplayProps) {
   const { before, orp, after } = splitWordAtOrp(word);
   const fontSize = calculateFontSize(maxWordLength);
-
-  if (isEmpty || !word) {
-    if (!showPlaceholderCursor) {
-      return (
-        <div class="word-display-container">
-          {/* Fullscreen button only when no words */}
-          {onToggleFullscreen && (
-            <button
-              class={`fullscreen-toggle ${isFullscreen ? "active" : ""}`}
-              onClick={onToggleFullscreen}
-              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-              title={isFullscreen ? "Exit fullscreen (Esc)" : "Enter fullscreen"}
-            >
-              {isFullscreen ? (
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
-                </svg>
-              ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
-                </svg>
-              )}
-            </button>
-          )}
-        </div>
-      );
-    }
-    return (
-      <div class="word-display-container">
-        {/* Fullscreen button - top right */}
-        {onToggleFullscreen && (
-          <button
-            class={`fullscreen-toggle ${isFullscreen ? "active" : ""}`}
-            onClick={onToggleFullscreen}
-            aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-            title={isFullscreen ? "Exit fullscreen (Esc)" : "Enter fullscreen"}
-          >
-            {isFullscreen ? (
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
-              </svg>
-            )}
-          </button>
-        )}
-
-        <div class="word-display-inner">
-          <span class="placeholder-cursor">|</span>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div
@@ -127,6 +70,7 @@ export function WordDisplay({
       {/* Fullscreen button - top right */}
       {onToggleFullscreen && (
         <button
+          type="button"
           class={`fullscreen-toggle ${isFullscreen ? "active" : ""}`}
           onClick={(e) => {
             e.stopPropagation();
@@ -148,11 +92,13 @@ export function WordDisplay({
       )}
 
       <div class="word-display-inner">
-        <div class="word-grid" style={`font-size: ${fontSize}`}>
-          <span class="word-before">{before}</span>
-          <span class="word-orp">{orp}</span>
-          <span class="word-after">{after}</span>
-        </div>
+        {!isEmpty && word && (
+          <div class="word-grid" style={`font-size: ${fontSize}`}>
+            <span class="word-before">{before}</span>
+            <span class="word-orp">{orp}</span>
+            <span class="word-after">{after}</span>
+          </div>
+        )}
         {showOrpGuide && <div class="orp-guide-line" />}
       </div>
     </div>

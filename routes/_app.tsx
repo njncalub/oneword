@@ -202,6 +202,7 @@ export default define.page(function App(props) {
             position: relative;
             width: 100%;
             max-width: 800px;
+            min-height: 8rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -290,7 +291,7 @@ export default define.page(function App(props) {
           /* Word grid for ORP alignment */
           .word-grid {
             display: grid;
-            grid-template-columns: 2fr auto 3fr;
+            grid-template-columns: 1fr auto 4fr;
             align-items: center;
             justify-items: center;
             width: 100%;
@@ -324,7 +325,7 @@ export default define.page(function App(props) {
           /* ORP guide line */
           .orp-guide-line {
             position: absolute;
-            left: 50%;
+            left: 20%;
             top: 0;
             bottom: 0;
             width: 2px;
