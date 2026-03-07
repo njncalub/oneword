@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { WordDisplayIsland } from "@/islands/WordDisplayIsland.tsx";
 import { Navigator, Footer } from "@/components/Navigator.tsx";
 import { Controls } from "@/components/Controls.tsx";
+import { usePlaybackControls } from "@/hooks/usePlaybackControls.ts";
 import type { Translation, Book, Verse } from "@/lib/types.ts";
 import {
   tokenizeVerses,
@@ -271,6 +272,29 @@ export function ReaderIsland() {
   }
 
   /**
+   * Playback controls hook - provides memoized handler functions
+   */
+  const playbackControls = usePlaybackControls({
+    currentIndex,
+    words,
+    isPlaying,
+    setCurrentIndex,
+    setIsPlaying,
+    setWpm,
+  });
+
+  const {
+    moveToNext,
+    handlePlayPause,
+    handleWpmChange,
+    handleSeek,
+    handleSeekBack10,
+    handleSeekForward10,
+    handlePreviousWord,
+    handleNextWord,
+  } = playbackControls;
+
+  /**
    * Playback timer management
    */
   useEffect(() => {
@@ -317,66 +341,7 @@ export function ReaderIsland() {
     } else if (currentIndex >= words.length - 1) {
       setIsPlaying(false);
     }
-  }, [isPlaying, currentIndex, wpm, words, pauseOnBreaks]);
-
-  /**
-   * Move to the next word
-   */
-  function moveToNext() {
-    if (currentIndex < words.length - 1) {
-      setCurrentIndex(currentIndex + 1);
-    } else {
-      setIsPlaying(false);
-    }
-  }
-
-  /**
-   * Move to the previous word
-   */
-  function moveToPrevious() {
-    const newIndex = Math.max(0, currentIndex - 1);
-    setCurrentIndex(newIndex);
-
-    // Skip sentinels when going backward
-    while (
-      newIndex > 0 &&
-      isVerseSentinel(words[newIndex]) &&
-      newIndex < words.length - 1
-    ) {
-      setCurrentIndex(newIndex - 1);
-      break;
-    }
-  }
-
-  /**
-   * Handle play/pause toggle
-   */
-  function handlePlayPause() {
-    if (words.length === 0) return;
-
-    if (isPlaying) {
-      setIsPlaying(false);
-    } else {
-      if (currentIndex >= words.length - 1) {
-        setCurrentIndex(0);
-      }
-      setIsPlaying(true);
-    }
-  }
-
-  /**
-   * Handle WPM change
-   */
-  function handleWpmChange(newWpm: number) {
-    setWpm(newWpm);
-  }
-
-  /**
-   * Handle seek to position
-   */
-  function handleSeek(index: number) {
-    setCurrentIndex(index);
-  }
+  }, [isPlaying, currentIndex, wpm, words, pauseOnBreaks, moveToNext]);
 
   /**
    * Handle translation change
@@ -446,46 +411,6 @@ export function ReaderIsland() {
   }
 
   /**
-   * Handle seek back 10 words
-   */
-  function handleSeekBack10() {
-    setIsPlaying(false);
-    setCurrentIndex((i) => Math.max(0, i - 10));
-  }
-
-  /**
-   * Handle seek forward 10 words
-   */
-  function handleSeekForward10() {
-    setIsPlaying(false);
-    setCurrentIndex((i) => Math.min(words.length - 1, i + 10));
-  }
-
-  /**
-   * Handle previous word button
-   */
-  function handlePreviousWord() {
-    handlePreviousWordCore();
-  }
-
-  function handlePreviousWordCore() {
-    setIsPlaying(false);
-    moveToPrevious();
-  }
-
-  /**
-   * Handle next word button
-   */
-  function handleNextWord() {
-    handleNextWordCore();
-  }
-
-  function handleNextWordCore() {
-    setIsPlaying(false);
-    moveToNext();
-  }
-
-  /**
    * Keyboard shortcuts
    */
   useEffect(() => {
@@ -533,7 +458,7 @@ export function ReaderIsland() {
 
     globalThis.addEventListener("keydown", handleKeyDown);
     return () => globalThis.removeEventListener("keydown", handleKeyDown);
-  }, [words.length, isFullscreen]);
+  }, [words.length, isFullscreen, handlePlayPause]);
 
   /**
    * Get current display word (skip sentinels)
