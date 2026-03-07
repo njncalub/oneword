@@ -90,6 +90,9 @@ export function getPauseMultiplierWithSentinel(word: string): number {
  * Joins all verse texts with spaces, splits on whitespace, and inserts
  * verse boundary sentinels between verses for pause timing.
  *
+ * Handles edge cases like separated punctuation by merging punctuation-only
+ * tokens with the preceding word.
+ *
  * @param verses - Array of verse objects
  * @returns Array of word strings with verse boundary sentinels
  */
@@ -99,12 +102,30 @@ export function tokenizeVerses(verses: Verse[]): string[] {
   for (let i = 0; i < verses.length; i++) {
     const verse = verses[i];
     // Replace em-dashes and en-dashes with spaces for proper word separation
-    const normalizedText = verse.text.replace(/[—–]/g, " ");
+    let normalizedText = verse.text.replace(/[—–]/g, " ");
+
+    // Normalize various unicode spaces to regular spaces
+    normalizedText = normalizedText.replace(/[\u00A0\u2000-\u200A\u2028\u202F\u205F\u3000\uFEFF]/g, " ");
+
     // Split verse text on whitespace
     const verseWords = normalizedText.split(/\s+/).filter((w) => w.length > 0);
 
+    // Merge punctuation-only tokens with the preceding word
+    const mergedWords: string[] = [];
+    for (const word of verseWords) {
+      // Check if this is a closing punctuation-only token (quotes, brackets, etc.)
+      // This includes straight quotes, unicode quotes, and other closing punctuation
+      const isClosingPunctuation = /^['\u2019\u201D\u201C\u2018"\)\]\}\>]+$/.test(word);
+      if (isClosingPunctuation && mergedWords.length > 0) {
+        // Merge with preceding word
+        mergedWords[mergedWords.length - 1] += word;
+      } else {
+        mergedWords.push(word);
+      }
+    }
+
     // Add verse words
-    words.push(...verseWords);
+    words.push(...mergedWords);
 
     // Add sentinel between verses (not after the last verse)
     if (i < verses.length - 1) {
