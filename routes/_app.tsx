@@ -8,6 +8,32 @@ export default define.page(function App(props) {
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        {/* Meta description for SEO */}
+        <meta
+          name="description"
+          content="Read the Bible faster with RSVP speed reading. One word at a time, no eye movement needed. Adjustable speed from 0-1500 WPM."
+        />
+
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="oneword — Bible Speed Reader" />
+        <meta
+          property="og:description"
+          content="Read the Bible faster with RSVP speed reading. One word at a time, no eye movement needed. Adjustable speed from 0-1500 WPM."
+        />
+        <meta property="og:image" content="/apple-touch-icon.png" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="oneword — Bible Speed Reader" />
+        <meta
+          name="twitter:description"
+          content="Read the Bible faster with RSVP speed reading. One word at a time, no eye movement needed. Adjustable speed from 0-1500 WPM."
+        />
+        <meta name="twitter:image" content="/apple-touch-icon.png" />
+
+        {/* Favicon */}
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
