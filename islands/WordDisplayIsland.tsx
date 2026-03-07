@@ -133,13 +133,13 @@ export function WordDisplayIsland({
           <span ref={orpRef} class="word-orp-measure">{orp}</span>
 
           {/* Visible word container with calculated offset */}
-          <div class="word-container" style={`left: 20%; transform: translate(${orpOffset}px, -50%)`}>
+          <div class="word-container" style={`left: ${isFullscreen ? '35%' : '20%'}; transform: translate(${orpOffset}px, -50%)`}>
             <span class="word-before">{before}</span>
             <span class="word-orp">{orp}</span>
             <span class="word-after">{after}</span>
           </div>
 
-          {showOrpGuide && <div class="orp-guide-line" />}
+          {showOrpGuide && <div class="orp-guide-line" style={`left: ${isFullscreen ? '35%' : '20%'}`} />}
         </div>
       </div>
     </div>
