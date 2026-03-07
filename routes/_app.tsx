@@ -427,7 +427,9 @@ export default define.page(function App(props) {
             cursor: pointer;
             z-index: 2;
             margin: 0;
-            padding: 0;
+            /* Add padding to accommodate thumb size for proper centering */
+            padding: 4px 0;
+            box-sizing: border-box;
             appearance: none;
             -webkit-appearance: none;
             background: transparent;
@@ -443,8 +445,7 @@ export default define.page(function App(props) {
             cursor: grab;
             transition: transform 0.15s ease;
             box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
-            /* Ensure vertical centering on mobile browsers */
-            margin-top: -4px;
+            box-sizing: border-box;
           }
 
           .progress-scrubber::-webkit-slider-thumb:hover {
@@ -467,18 +468,17 @@ export default define.page(function App(props) {
             cursor: grab;
             transition: transform 0.15s ease;
             box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
-            /* Ensure vertical centering on mobile browsers */
-            transform: translateY(-4px);
+            box-sizing: border-box;
           }
 
           .progress-scrubber::-moz-range-thumb:hover {
-            transform: translateY(-4px) scale(1.3);
+            transform: scale(1.3);
             box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
           }
 
           .progress-scrubber::-moz-range-thumb:active {
             cursor: grabbing;
-            transform: translateY(-4px) scale(1.15);
+            transform: scale(1.15);
             background: #dc2626;
           }
 
@@ -635,11 +635,14 @@ export default define.page(function App(props) {
             -webkit-appearance: none;
             appearance: none;
             width: 100%;
-            height: 8px;
+            height: 20px;
             background-color: #1a1a1a;
             border-radius: 4px;
             outline: none;
             cursor: pointer;
+            /* Add padding to accommodate thumb size for proper centering */
+            padding: 6px 0;
+            box-sizing: border-box;
           }
 
           .wpm-slider::-webkit-slider-thumb {
@@ -651,8 +654,7 @@ export default define.page(function App(props) {
             border-radius: 50%;
             cursor: pointer;
             transition: background-color 0.2s, transform 0.2s;
-            /* Ensure vertical centering on mobile browsers */
-            margin-top: -6px;
+            box-sizing: border-box;
           }
 
           .wpm-slider::-webkit-slider-thumb:hover {
@@ -668,13 +670,12 @@ export default define.page(function App(props) {
             border-radius: 50%;
             cursor: pointer;
             transition: background-color 0.2s, transform 0.2s;
-            /* Ensure vertical centering on mobile browsers */
-            transform: translateY(-6px);
+            box-sizing: border-box;
           }
 
           .wpm-slider::-moz-range-thumb:hover {
             background-color: #dc2626;
-            transform: translateY(-6px) scale(1.1);
+            transform: scale(1.1);
           }
 
           .wpm-slider:disabled {
