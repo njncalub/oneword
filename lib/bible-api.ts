@@ -153,7 +153,20 @@ export async function getChapter(
                   textParts[textParts.length - 1] += " ";
                 }
               } else if (typeof part.text === "string") {
-                textParts.push(part.text);
+                // Check if this part is just punctuation (or starts with punctuation)
+                // If so, append to previous part without space to keep them together
+                const isPunctuationOnly = /^[^a-zA-Z0-9]+$/.test(part.text);
+                const startsWithPunctuation = /^[^a-zA-Z0-9]/.test(part.text);
+
+                if (isPunctuationOnly && textParts.length > 0) {
+                  // Punctuation only - append to previous part directly
+                  textParts[textParts.length - 1] += part.text;
+                } else if (startsWithPunctuation && textParts.length > 0) {
+                  // Starts with punctuation (like quotes) - append without space
+                  textParts[textParts.length - 1] += part.text;
+                } else {
+                  textParts.push(part.text);
+                }
               }
             }
           }

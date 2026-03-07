@@ -517,6 +517,7 @@ export function ReaderIsland() {
       {!isFullscreen && (
         <Controls
           isPlaying={isPlaying}
+          isAtEnd={currentIndex >= words.length - 1 && words.length > 0}
           wpm={wpm}
           currentIndex={currentIndex}
           totalWords={words.filter((w) => !isVerseSentinel(w)).length}

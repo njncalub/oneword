@@ -4,6 +4,7 @@
 
 interface ControlsProps {
   isPlaying: boolean;
+  isAtEnd: boolean;
   wpm: number;
   currentIndex: number;
   totalWords: number;
@@ -26,6 +27,7 @@ interface ControlsProps {
  */
 export function Controls({
   isPlaying,
+  isAtEnd,
   wpm,
   currentIndex,
   totalWords,
@@ -137,9 +139,26 @@ export function Controls({
           class={`control-btn control-btn-main ${isPlaying ? "playing" : ""}`}
           onClick={onPlayPause}
           disabled={disabled || totalWords === 0}
-          aria-label={isPlaying ? "Pause" : "Play"}
+          aria-label={isAtEnd ? "Restart" : isPlaying ? "Pause" : "Play"}
         >
-          {isPlaying
+          {isAtEnd
+            ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+            )
+            : isPlaying
             ? (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
