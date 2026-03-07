@@ -22,16 +22,16 @@ export default define.page(function App(props) {
           property="og:description"
           content="Read the Bible faster with RSVP speed reading. One word at a time, no eye movement needed. Adjustable speed from 0-1500 WPM."
         />
-        <meta property="og:image" content="/apple-touch-icon.png" />
+        <meta property="og:image" content="/og.png" />
 
         {/* Twitter */}
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="oneword — Bible Speed Reader" />
         <meta
           name="twitter:description"
           content="Read the Bible faster with RSVP speed reading. One word at a time, no eye movement needed. Adjustable speed from 0-1500 WPM."
         />
-        <meta name="twitter:image" content="/apple-touch-icon.png" />
+        <meta name="twitter:image" content="/og.png" />
 
         {/* Favicon */}
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

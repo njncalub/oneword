@@ -1,5 +1,7 @@
 # 👁️‍🗨️ oneword — Bible Speed Reader
 
+![oneword social preview](./static/og.png)
+
 A Bible speed reader web app using RSVP (Rapid Serial Visual Presentation) with
 ORP (Optimal Recognition Point) alignment, similar to Spritz.
 
@@ -18,6 +20,27 @@ This tool is designed for:
 
 Speed reading is a skill that improves with practice. Start slow (200-300 WPM)
 and gradually increase as you become comfortable with the format.
+
+## Why "oneword"?
+
+The name has a dual meaning:
+
+1. **Technical** — The app displays only **one word at a time** using RSVP
+   (Rapid Serial Visual Presentation). By presenting words sequentially at a
+   fixed focal point, your eyes don't need to scan across a page, enabling
+   significantly faster reading speeds.
+
+2. **Spiritual** — The content is **God's Word** — the Holy Scriptures. The
+   Bible is divinely inspired, "God-breathed" and useful for teaching, rebuking,
+   correcting and training in righteousness (2 Timothy 3:16). In the beginning
+   was the Word, and the Word was with God, and the Word was God (John 1:1). As
+   **Craig Groeschel** says, "The more you're in the Word, the more the Word
+   gets in you." This tool is designed to help you engage with Scripture more
+   efficiently, building familiarity and fluency with God's Word.
+
+> **Note:** This tool is meant to supplement, not replace, actual Bible study.
+> Speed reading is great for exposure and review, but deep understanding comes
+> from slow, reflective study of Scripture.
 
 ## How It Works
 
@@ -56,7 +79,7 @@ oneword replicates this with automatic pause multipliers:
   semicolons
 - **2.0x** — at verse boundaries (helps track progress)
 
-*All pauses (including verse boundaries) respect the "Smart pauses" toggle.*
+_All pauses (including verse boundaries) respect the "Smart pauses" toggle._
 
 ## Features
 
@@ -112,14 +135,14 @@ deno task build
 
 ## Keyboard Shortcuts
 
-| Key     | Action                  |
-| ------- | ----------------------- |
-| `Space` | Play/Pause              |
-| `←`     | Skip back 1 word        |
-| `→`     | Skip forward 1 word     |
+| Key     | Action                        |
+| ------- | ----------------------------- |
+| `Space` | Play/Pause                    |
+| `←`     | Skip back 1 word              |
+| `→`     | Skip forward 1 word           |
 | `↑`     | Increase speed (snaps to ×25) |
 | `↓`     | Decrease speed (snaps to ×25) |
-| `Esc`   | Exit fullscreen mode    |
+| `Esc`   | Exit fullscreen mode          |
 
 ## Navigation Buttons
 
@@ -132,15 +155,15 @@ deno task build
 
 All settings are saved in the URL for easy sharing:
 
-| Parameter     | Description             | Example            |
-| ------------- | ----------------------- | ------------------ |
-| `translation` | Translation ID          | `?translation=BSB` |
-| `book`        | Book ID                 | `?book=GEN`        |
-| `start`       | Start chapter           | `?start=1`         |
-| `end`         | End chapter             | `?end=3`           |
-| `speed`       | Words per minute        | `?speed=500`       |
-| `guide`       | Show ORP guide line     | `?guide=true`      |
-| `pauses`      | Smart pauses           | `?pauses=true`     |
+| Parameter     | Description         | Example            |
+| ------------- | ------------------- | ------------------ |
+| `translation` | Translation ID      | `?translation=BSB` |
+| `book`        | Book ID             | `?book=GEN`        |
+| `start`       | Start chapter       | `?start=1`         |
+| `end`         | End chapter         | `?end=3`           |
+| `speed`       | Words per minute    | `?speed=500`       |
+| `guide`       | Show ORP guide line | `?guide=true`      |
+| `pauses`      | Smart pauses        | `?pauses=true`     |
 
 Example URL to read Genesis 1-3 at 500 WPM:
 
@@ -157,7 +180,10 @@ oneword/
 │   ├── Navigator.tsx    # Translation, book, chapter dropdowns
 │   └── Controls.tsx     # Play/pause, WPM slider, progress
 ├── islands/
-│   └── ReaderIsland.tsx # Interactive state and playback logic
+│   ├── ReaderIsland.tsx      # Main interactive state and playback logic
+│   └── WordDisplayIsland.tsx # Interactive word display component
+├── hooks/
+│   └── usePlaybackControls.ts # Custom hook for playback control handlers
 ├── routes/
 │   ├── _app.tsx         # App layout with global styles
 │   ├── index.tsx        # Home page
@@ -166,30 +192,26 @@ oneword/
 │       ├── books.ts
 │       └── chapter.ts
 ├── lib/
-│   ├── types.ts         # TypeScript interfaces
-│   ├── bible-api.ts     # HelloAO API client
-│   └── orp.ts           # ORP calculation utilities
-└── static/              # Static assets
+│   ├── types.ts           # TypeScript interfaces
+│   ├── bible-api.ts       # HelloAO API client
+│   ├── orp.ts             # ORP calculation utilities
+│   ├── orp.test.ts        # Tests for ORP utilities
+│   ├── navigation.ts      # Navigation utilities
+│   └── navigation.test.ts # Tests for navigation
+└── static/                # Static assets
 ```
-
-## Deploy to Deno Deploy
-
-1. Push this repository to GitHub
-2. Go to [Deno Deploy](https://dash.deno.com)
-3. Click "New Project"
-4. Connect your GitHub repository
-5. Set entry point to: `main.ts`
-6. No environment variables needed
-7. Click "Deploy"
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+This project is licensed under the MIT License - see the
+[LICENSE.md](LICENSE.md) file for details.
 
-The favicon is derived from [Twemoji](https://github.com/twitter/twemoji), licensed under CC-BY 4.0.
+The favicon is derived from [Twemoji](https://github.com/twitter/twemoji),
+licensed under CC-BY 4.0.
 
 ## Acknowledgments
 
 - Bible data provided by [HelloAO](https://bible.helloao.org)
 - Built with [Fresh](https://fresh.deno.dev)
 - Inspired by [Spritz](https://www.spritz.com/)
+- Favicon downloaded from [Favicon.io](https://favicon.io)
