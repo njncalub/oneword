@@ -88,29 +88,29 @@ Deno.test("getPauseMultiplier - returns 1.0 for words without punctuation", () =
   assertEquals(getPauseMultiplier("hello"), 1.0);
 });
 
-Deno.test("getPauseMultiplier - returns 1.5 for words ending with comma", () => {
-  assertEquals(getPauseMultiplier("word,"), 1.5);
-  assertEquals(getPauseMultiplier("next,"), 1.5);
+Deno.test("getPauseMultiplier - returns 1.3 for words ending with comma", () => {
+  assertEquals(getPauseMultiplier("word,"), 1.3);
+  assertEquals(getPauseMultiplier("next,"), 1.3);
 });
 
-Deno.test("getPauseMultiplier - returns 2.0 for sentence-ending punctuation", () => {
-  assertEquals(getPauseMultiplier("word."), 2.0);
-  assertEquals(getPauseMultiplier("word!"), 2.0);
-  assertEquals(getPauseMultiplier("word?"), 2.0);
+Deno.test("getPauseMultiplier - returns 1.6 for sentence-ending punctuation", () => {
+  assertEquals(getPauseMultiplier("word."), 1.6);
+  assertEquals(getPauseMultiplier("word!"), 1.6);
+  assertEquals(getPauseMultiplier("word?"), 1.6);
 });
 
-Deno.test("getPauseMultiplier - returns 2.0 for colon and semicolon", () => {
-  assertEquals(getPauseMultiplier("word:"), 2.0);
-  assertEquals(getPauseMultiplier("word;"), 2.0);
+Deno.test("getPauseMultiplier - returns 1.6 for colon and semicolon", () => {
+  assertEquals(getPauseMultiplier("word:"), 1.6);
+  assertEquals(getPauseMultiplier("word;"), 1.6);
 });
 
-Deno.test("getPauseMultiplierWithSentinel - returns 2.5 for verse sentinel", () => {
-  assertEquals(getPauseMultiplierWithSentinel(VERSE_SENTINEL), 2.5);
+Deno.test("getPauseMultiplierWithSentinel - returns 2.0 for verse sentinel", () => {
+  assertEquals(getPauseMultiplierWithSentinel(VERSE_SENTINEL), 2.0);
 });
 
 Deno.test("getPauseMultiplierWithSentinel - delegates to getPauseMultiplier for regular words", () => {
   assertEquals(getPauseMultiplierWithSentinel("word"), 1.0);
-  assertEquals(getPauseMultiplierWithSentinel("word."), 2.0);
+  assertEquals(getPauseMultiplierWithSentinel("word."), 1.6);
 });
 
 Deno.test("isVerseSentinel - returns true for sentinel token", () => {

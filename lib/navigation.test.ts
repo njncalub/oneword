@@ -88,8 +88,8 @@ Deno.test("getAdjustedWpm - decreases to nearest 25", () => {
   assertEquals(getAdjustedWpm(500, "down"), 475);
 });
 
-Deno.test("getAdjustedWpm - clamps to 0-1000 range", () => {
+Deno.test("getAdjustedWpm - clamps to 0-1500 range", () => {
   assertEquals(getAdjustedWpm(0, "down"), 0);
-  assertEquals(getAdjustedWpm(975, "up"), 1000);
-  assertEquals(getAdjustedWpm(1000, "up"), 1000);
+  assertEquals(getAdjustedWpm(1475, "up"), 1500);
+  assertEquals(getAdjustedWpm(1500, "up"), 1500);
 });

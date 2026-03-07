@@ -59,17 +59,17 @@ export function splitWordAtOrp(word: string): WordAtOrp {
  * @returns Multiplier for the base word display time
  */
 export function getPauseMultiplier(word: string): number {
-  if (word.endsWith(",")) return 1.5;
+  if (word.endsWith(",")) return 1.3;
   if (word.endsWith(".") || word.endsWith("!") || word.endsWith("?")) {
-    return 2.0;
+    return 1.6;
   }
-  if (word.endsWith(";") || word.endsWith(":")) return 2.0;
+  if (word.endsWith(";") || word.endsWith(":")) return 1.6;
   return 1.0;
 }
 
 /**
  * The sentinel token used to mark verse boundaries.
- * This receives a special 2.5x pause multiplier.
+ * This receives a special 2.0x pause multiplier when pauses are enabled.
  */
 export const VERSE_SENTINEL = "|||";
 
@@ -80,7 +80,7 @@ export const VERSE_SENTINEL = "|||";
  * @returns Multiplier for the base word display time
  */
 export function getPauseMultiplierWithSentinel(word: string): number {
-  if (word === VERSE_SENTINEL) return 2.5;
+  if (word === VERSE_SENTINEL) return 2.0;
   return getPauseMultiplier(word);
 }
 

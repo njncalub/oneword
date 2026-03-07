@@ -222,7 +222,7 @@ export function Controls({
           id="wpm-slider"
           type="range"
           min="0"
-          max="1000"
+          max="1500"
           step="1"
           value={wpm.toString()}
           disabled={disabled}
@@ -232,7 +232,7 @@ export function Controls({
         />
         <div class="wpm-range-labels">
           <span>0</span>
-          <span>1000</span>
+          <span>1500</span>
         </div>
       </div>
 
@@ -261,7 +261,7 @@ export function Controls({
             onChange={onTogglePauseOnBreaks}
             class="checkbox-input"
           />
-          <span class="checkbox-text">Pause on punctuation</span>
+          <span class="checkbox-text">Smart pauses</span>
         </label>
       </div>
     </div>

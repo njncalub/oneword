@@ -112,7 +112,7 @@ export function getPlayPauseIndex(
  */
 export function getAdjustedWpm(currentWpm: number, direction: "up" | "down"): number {
   if (direction === "up") {
-    return Math.min(1000, Math.ceil((currentWpm + 1) / 25) * 25);
+    return Math.min(1500, Math.ceil((currentWpm + 1) / 25) * 25);
   } else {
     return Math.max(0, Math.floor((currentWpm - 1) / 25) * 25);
   }

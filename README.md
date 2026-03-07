@@ -51,16 +51,18 @@ Natural reading has rhythm—we pause briefly after commas, longer after periods
 oneword replicates this with automatic pause multipliers:
 
 - **1.0x** — base timing (most words)
-- **1.5x** — after commas
-- **2.0x** — after periods, exclamation marks, question marks, colons,
+- **1.3x** — after commas
+- **1.6x** — after periods, exclamation marks, question marks, colons,
   semicolons
-- **2.5x** — at verse boundaries (helps track progress)
+- **2.0x** — at verse boundaries (helps track progress)
+
+*All pauses (including verse boundaries) respect the "Smart pauses" toggle.*
 
 ## Features
 
 - **ORP Alignment**: Each word displays with the optimal recognition point
   highlighted in red and pinned to the same position
-- **Adjustable Speed**: Control reading speed from 0 to 1000 WPM (0 = paused
+- **Adjustable Speed**: Control reading speed from 0 to 1500 WPM (0 = paused
   manual mode)
 - **Multiple Translations**: Access to numerous Bible translations via the
   HelloAO API
@@ -138,7 +140,7 @@ All settings are saved in the URL for easy sharing:
 | `end`         | End chapter             | `?end=3`           |
 | `speed`       | Words per minute        | `?speed=500`       |
 | `guide`       | Show ORP guide line     | `?guide=true`      |
-| `pauses`      | Pause on punctuation    | `?pauses=true`     |
+| `pauses`      | Smart pauses           | `?pauses=true`     |
 
 Example URL to read Genesis 1-3 at 500 WPM:
 

@@ -308,11 +308,8 @@ export function ReaderIsland() {
 
       // Calculate pause multiplier
       let pauseMultiplier: number;
-      if (isVerseSentinel(currentWord)) {
-        // Sentinel (verse boundary) always has a pause
-        pauseMultiplier = getPauseMultiplierWithSentinel(currentWord);
-      } else if (pauseOnBreaks) {
-        // Use pause multipliers for punctuation when enabled
+      if (pauseOnBreaks) {
+        // Use pause multipliers for punctuation and verse boundaries when enabled
         pauseMultiplier = getPauseMultiplierWithSentinel(currentWord);
       } else {
         // No pauses on breaks - just base timing
@@ -441,7 +438,7 @@ export function ReaderIsland() {
           break;
         case "ArrowUp":
           e.preventDefault();
-          setWpm((w) => Math.min(1000, Math.ceil((w + 1) / 25) * 25));
+          setWpm((w) => Math.min(1500, Math.ceil((w + 1) / 25) * 25));
           break;
         case "ArrowDown":
           e.preventDefault();
