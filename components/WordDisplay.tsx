@@ -10,13 +10,11 @@ import { splitWordAtOrp } from "@/lib/orp.ts";
 
 interface WordDisplayProps {
   word: string;
-  isEmpty?: boolean;
   maxWordLength: number;
   showOrpGuide?: boolean;
   isFullscreen?: boolean;
   onToggleFullscreen?: () => void;
   onPlayPause?: () => void;
-  isPlaying?: boolean;
   hasWords?: boolean;
 }
 
@@ -49,13 +47,11 @@ function calculateFontSize(maxWordLength: number): string {
  */
 export function WordDisplay({
   word,
-  isEmpty = false,
   maxWordLength,
   showOrpGuide = true,
   isFullscreen = false,
   onToggleFullscreen,
   onPlayPause,
-  isPlaying = false,
   hasWords = true
 }: WordDisplayProps) {
   const { before, orp, after } = splitWordAtOrp(word);
@@ -92,14 +88,12 @@ export function WordDisplay({
       )}
 
       <div class="word-display-inner">
-        {!isEmpty && word && (
-          <div class="word-grid" style={`font-size: ${fontSize}`}>
-            <span class="word-before">{before}</span>
-            <span class="word-orp">{orp}</span>
-            <span class="word-after">{after}</span>
-          </div>
-        )}
-        {showOrpGuide && <div class="orp-guide-line" />}
+        <div class="word-grid" style={`font-size: ${fontSize}`}>
+          <span class="word-before">{before}</span>
+          <span class="word-orp">{orp}</span>
+          <span class="word-after">{after}</span>
+          {showOrpGuide && <div class="orp-guide-line" />}
+        </div>
       </div>
     </div>
   );

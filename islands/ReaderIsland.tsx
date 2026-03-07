@@ -10,10 +10,10 @@
  */
 
 import { useEffect, useRef, useState } from "preact/hooks";
-import { WordDisplay } from "@/components/WordDisplay.tsx";
+import { WordDisplayIsland } from "@/islands/WordDisplayIsland.tsx";
 import { Navigator, Footer } from "@/components/Navigator.tsx";
 import { Controls } from "@/components/Controls.tsx";
-import type { Translation, Book } from "@/lib/types.ts";
+import type { Translation, Book, Verse } from "@/lib/types.ts";
 import {
   tokenizeVerses,
   getPauseMultiplierWithSentinel,
@@ -225,7 +225,7 @@ export function ReaderIsland() {
       const actualEnd = Math.max(start, end);
 
       // Fetch all chapters in range
-      const allVerses: unknown[] = [];
+      const allVerses: Verse[] = [];
       for (let chapter = actualStart; chapter <= actualEnd; chapter++) {
         const response = await fetch(
           `/api/chapter?translation=${translation}&book=${book}&chapter=${chapter}`,
@@ -235,7 +235,7 @@ export function ReaderIsland() {
             `Failed to fetch chapter ${chapter}: ${response.statusText}`,
           );
         }
-        const data = await response.json();
+        const data = await response.json() as { verses?: Verse[]; book?: { numberOfChapters?: number } };
         if (data.verses && data.verses.length > 0) {
           allVerses.push(...data.verses);
         }
@@ -421,11 +421,12 @@ export function ReaderIsland() {
     setStartChapter(chapter);
 
     // Ensure end chapter is not before start
+    const newEndChapter = Math.max(endChapter, chapter);
     if (endChapter < chapter) {
       setEndChapter(chapter);
     }
 
-    await fetchChapterRange(selectedTranslation, selectedBook, chapter, endChapter);
+    await fetchChapterRange(selectedTranslation, selectedBook, chapter, newEndChapter);
   }
 
   /**
@@ -436,11 +437,12 @@ export function ReaderIsland() {
     setEndChapter(chapter);
 
     // Ensure start chapter is not after end
+    const newStartChapter = Math.min(startChapter, chapter);
     if (startChapter > chapter) {
       setStartChapter(chapter);
     }
 
-    await fetchChapterRange(selectedTranslation, selectedBook, startChapter, chapter);
+    await fetchChapterRange(selectedTranslation, selectedBook, newStartChapter, chapter);
   }
 
   /**
@@ -540,7 +542,6 @@ export function ReaderIsland() {
     ? words[currentIndex]
     : "";
   const displayWord = currentWord || "";
-  const isEmpty = !displayWord;
 
   return (
     <div class={`reader-container ${isFullscreen ? "fullscreen-mode" : ""}`}>
@@ -579,15 +580,13 @@ export function ReaderIsland() {
 
       {/* Word Display */}
       <div class="word-display-wrapper">
-        <WordDisplay
+        <WordDisplayIsland
           word={displayWord}
-          isEmpty={isEmpty}
           maxWordLength={maxWordLength}
           showOrpGuide={showOrpGuide}
           isFullscreen={isFullscreen}
           onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
           onPlayPause={handlePlayPause}
-          isPlaying={isPlaying}
           hasWords={words.length > 0}
         />
       </div>

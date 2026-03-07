@@ -288,47 +288,52 @@ export default define.page(function App(props) {
             transform: translateX(-50%);
           }
 
-          /* Word grid for ORP alignment */
+          /* Word grid for ORP alignment - JavaScript-calculated positioning */
           .word-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 4fr;
-            align-items: center;
-            justify-items: center;
+            position: relative;
             width: 100%;
+            min-height: 8rem;
             font-size: clamp(2.5rem, 8vw, 6rem);
             font-weight: 400;
             line-height: 1.2;
-            position: relative;
             z-index: 2;
-            /* Handle very long words by scaling down */
-            overflow-wrap: break-word;
-            word-break: break-word;
           }
 
-          .word-before {
-            justify-self: end;
+          /* Invisible measurement spans - used for JavaScript calculations */
+          .word-before-measure,
+          .word-orp-measure {
+            position: absolute;
+            visibility: hidden;
+            pointer-events: none;
+            font-size: inherit;
+            font-weight: inherit;
+          }
+
+          .word-before-measure {
             color: #f5f5f5;
           }
 
-          .word-orp {
+          .word-orp-measure {
             color: #ef4444;
             font-weight: 700;
-            position: relative;
+          }
+
+          /* Word container - positioned at 20% with calculated offset */
+          .word-container {
+            position: absolute;
+            top: 50%;
+            white-space: nowrap;
             z-index: 3;
           }
 
-          .word-after {
-            justify-self: start;
-            color: #f5f5f5;
-          }
-
-          /* ORP guide line */
+          /* ORP guide line - FIXED at 20% from left edge */
           .orp-guide-line {
             position: absolute;
             left: 20%;
             top: 0;
             bottom: 0;
             width: 2px;
+            transform: translateX(-50%);
             background: linear-gradient(
               to bottom,
               transparent,
@@ -336,8 +341,21 @@ export default define.page(function App(props) {
               rgba(239, 68, 68, 0.3) 80%,
               transparent
             );
-            transform: translateX(-50%);
             z-index: 1;
+          }
+
+          /* Visible word parts */
+          .word-before {
+            color: #f5f5f5;
+          }
+
+          .word-orp {
+            color: #ef4444;
+            font-weight: 700;
+          }
+
+          .word-after {
+            color: #f5f5f5;
           }
 
           /* Placeholder cursor */
